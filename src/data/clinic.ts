@@ -257,9 +257,9 @@ export const gallery = [
     label: 'Image placeholder — treatment room',
   },
   {
-    src: 'https://images.pexels.com/photos/6473194/pexels-photo-6473194.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    alt: 'Bright dental operatory with green accents',
-    label: 'Image placeholder — operatory',
+    src: '/test/operatory.png',
+    alt: 'Modern dental operatory with dental chairs and equipment',
+    label: 'Operatory',
   },
   {
     src: 'https://images.pexels.com/photos/6627671/pexels-photo-6627671.jpeg?auto=compress&cs=tinysrgb&w=1200',
