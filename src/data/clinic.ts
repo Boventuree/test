@@ -262,11 +262,6 @@ export const gallery = [
     label: 'Operatory',
   },
   {
-    src: 'https://images.pexels.com/photos/5355702/pexels-photo-5355702.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    alt: 'Patient smiling in the dental chair',
-    label: 'Image placeholder — patient care',
-  },
-  {
     src: 'https://images.pexels.com/photos/6809638/pexels-photo-6809638.jpeg?auto=compress&cs=tinysrgb&w=1200',
     alt: 'Modern dental equipment close-up',
     label: 'Image placeholder — equipment',
