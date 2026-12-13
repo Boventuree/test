@@ -9,6 +9,7 @@ const navItems = [
   { to: '/services', label: 'Services' },
   { to: '/team', label: 'Our Team' },
   { to: '/gallery', label: 'Gallery' },
+  { to: '/results', label: 'Results' },
   { to: '/contact', label: 'Contact' },
 ];
 
