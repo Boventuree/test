@@ -28,7 +28,7 @@ export const images = {
     'https://images.pexels.com/photos/5355702/pexels-photo-5355702.jpeg?auto=compress&cs=tinysrgb&w=1200',
   hygiene:
     'https://images.pexels.com/photos/6627671/pexels-photo-6627671.jpeg?auto=compress&cs=tinysrgb&w=1200',
-  leadDentist: '/image copy 2.png',
+  leadDentist: `${import.meta.env.BASE_URL}image copy 2.png`,
 };
 
 export type IconName =
@@ -168,12 +168,12 @@ export const team: TeamMember[] = [
     speciality: 'Orthodontics and Dentofacial Orthopedics',
     image: images.leadDentist, // undefined → silhouette placeholder on the Team page
   },
-  { name: 'Dr. Dhanya M', role: 'Dentist', qualification: 'BDS', image: '/test/dr-dhanya-m.png' },
+  { name: 'Dr. Dhanya M', role: 'Dentist', qualification: 'BDS', image: `${import.meta.env.BASE_URL}dr-dhanya-m.png` },
   { name: 'Dr. Chandni Jayakumar', role: 'Dentist', qualification: 'BDS' },
   { name: 'Dr. Anusree M P', role: 'Dentist', qualification: 'BDS' },
-  { name: 'Dr. Daveena M', role: 'Dentist', qualification: 'BDS', image: '/test/dr-daveena-m.png' },
-  { name: 'Dr. Aiswarya Santhosh', role: 'Dentist', qualification: 'BDS', image: '/test/dr-aiswarya-santhosh.png' },
-  { name: 'Dr. Abhirami P P', role: 'Dentist', qualification: 'BDS', image: '/test/dr-abhirami.png' },
+  { name: 'Dr. Daveena M', role: 'Dentist', qualification: 'BDS', image: `${import.meta.env.BASE_URL}dr-daveena-m.png` },
+  { name: 'Dr. Aiswarya Santhosh', role: 'Dentist', qualification: 'BDS', image: `${import.meta.env.BASE_URL}dr-aiswarya-santhosh.png` },
+  { name: 'Dr. Abhirami P P', role: 'Dentist', qualification: 'BDS', image: `${import.meta.env.BASE_URL}dr-abhirami.png` },
 ];
 
 export const whyChooseUs = [
@@ -257,7 +257,7 @@ export const gallery = [
     label: 'Image placeholder — treatment room',
   },
   {
-    src: '/test/operatory.png',
+    src: `${import.meta.env.BASE_URL}operatory.png`,
     alt: 'Modern dental operatory with dental chairs and equipment',
     label: 'Operatory',
   },

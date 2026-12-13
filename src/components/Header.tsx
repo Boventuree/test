@@ -17,7 +17,7 @@ function Logo() {
   return (
     <Link to="/" className="flex items-center" aria-label={`${clinic.name} — home`}>
       <img
-        src="/test/clinic-logo.png"
+        src={`${import.meta.env.BASE_URL}clinic-logo.png`}
         alt="DND — Dr. Naveen Dental"
         className="h-12 w-44 object-cover object-center sm:h-14 sm:w-48"
         loading="eager"
