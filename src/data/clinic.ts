@@ -262,11 +262,6 @@ export const gallery = [
     label: 'Operatory',
   },
   {
-    src: 'https://images.pexels.com/photos/6627671/pexels-photo-6627671.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    alt: 'Sterilised dental instruments on a tray',
-    label: 'Image placeholder — sterilisation',
-  },
-  {
     src: 'https://images.pexels.com/photos/5355702/pexels-photo-5355702.jpeg?auto=compress&cs=tinysrgb&w=1200',
     alt: 'Patient smiling in the dental chair',
     label: 'Image placeholder — patient care',
