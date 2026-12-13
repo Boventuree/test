@@ -168,7 +168,7 @@ export const team: TeamMember[] = [
     speciality: 'Orthodontics and Dentofacial Orthopedics',
     image: images.leadDentist, // undefined → silhouette placeholder on the Team page
   },
-  { name: 'Dr. Dhanya M', role: 'Dentist', qualification: 'BDS' },
+  { name: 'Dr. Dhanya M', role: 'Dentist', qualification: 'BDS', image: '/test/dr-dhanya-m.png' },
   { name: 'Dr. Chandni Jayakumar', role: 'Dentist', qualification: 'BDS' },
   { name: 'Dr. Anusree M P', role: 'Dentist', qualification: 'BDS' },
   { name: 'Dr. Daveena M', role: 'Dentist', qualification: 'BDS' },
