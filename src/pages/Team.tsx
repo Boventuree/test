@@ -68,15 +68,24 @@ export default function Team() {
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {rest.map((member, i) => (
             <article key={i} className="reveal card overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
-              <div
-                className="flex aspect-square w-full items-center justify-center bg-mint-100"
-                role="img"
-                aria-label={`${member.name} — photo placeholder`}
-              >
-                <span className="flex h-24 w-24 items-center justify-center rounded-full bg-primary-200 text-primary-700">
-                  <UserRound className="h-12 w-12" aria-hidden="true" />
-                </span>
-              </div>
+              {member.image ? (
+                <img
+                  src={member.image}
+                  alt={`${member.name}, ${member.role}`}
+                  className="aspect-square w-full bg-mint-100 object-cover object-top"
+                  loading="lazy"
+                />
+              ) : (
+                <div
+                  className="flex aspect-square w-full items-center justify-center bg-mint-100"
+                  role="img"
+                  aria-label={`${member.name} — photo placeholder`}
+                >
+                  <span className="flex h-24 w-24 items-center justify-center rounded-full bg-primary-200 text-primary-700">
+                    <UserRound className="h-12 w-12" aria-hidden="true" />
+                  </span>
+                </div>
+              )}
               <div className="p-5">
                 <h3 className="font-bold text-primary-950">{member.name}</h3>
                 <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-primary-500">
