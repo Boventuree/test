@@ -172,7 +172,7 @@ export const team: TeamMember[] = [
   { name: 'Dr. Chandni Jayakumar', role: 'Dentist', qualification: 'BDS' },
   { name: 'Dr. Anusree M P', role: 'Dentist', qualification: 'BDS' },
   { name: 'Dr. Daveena M', role: 'Dentist', qualification: 'BDS', image: '/test/dr-daveena-m.png' },
-  { name: 'Dr. Aiswarya Santhosh', role: 'Dentist', qualification: 'BDS' },
+  { name: 'Dr. Aiswarya Santhosh', role: 'Dentist', qualification: 'BDS', image: '/test/dr-aiswarya-santhosh.png' },
   { name: 'Dr. Abhirami P P', role: 'Dentist', qualification: 'BDS', image: '/test/dr-abhirami.png' },
 ];
 
