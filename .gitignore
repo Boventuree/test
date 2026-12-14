@@ -1,23 +1,10 @@
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# Design review captures and throwaway sketches (large, regenerable)
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/*.png
 
-node_modules
-dist
-dist-ssr
-*.local
-
-.vscode/*
-!.vscode/extensions.json
-.idea
+# Local tooling
+.claude/settings.local.json
+node_modules/
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-.env
+Thumbs.db
