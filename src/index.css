@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-primary-700 antialiased;
+    background-color: #fafcfd;
+  }
+
+  ::selection {
+    background-color: #e8f5fa;
+    color: #123b5d;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-500 text-white shadow-soft hover:bg-primary-600 active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply btn border border-primary-200 bg-white text-primary-700 hover:border-primary-500 hover:bg-primary-50 active:scale-[0.98];
+  }
+
+  .section-tag {
+    @apply inline-flex items-center gap-2 rounded-full bg-mint-100 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-primary-700;
+  }
+
+  .h-section {
+    @apply font-display text-3xl font-semibold leading-[1.15] tracking-[-0.02em] text-primary-700 sm:text-4xl;
+  }
+
+  .card {
+    @apply rounded-3xl border border-primary-100/80 bg-white shadow-card;
+  }
+}
+
+@layer utilities {
+  .bg-geo {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(22, 132, 184, 0.08) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+
+  .bg-geo-light {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(232, 245, 250, 0.18) 1px, transparent 0);
+    background-size: 26px 26px;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
