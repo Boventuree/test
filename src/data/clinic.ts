@@ -69,7 +69,7 @@ export const services: {
     featured: true,
   },
   {
-    name: 'Cavity Filling & Restorative Dentistry',
+    name: 'Restorative Dentistry',
     description:
       'Tooth-coloured fillings and restorations that repair decayed or damaged teeth naturally and comfortably.',
     icon: 'shield',
