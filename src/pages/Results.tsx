@@ -12,10 +12,6 @@ const cases = [
     title: 'Tooth Mimic Restoration',
   },
   {
-    before: imageUrl('pair2_before_cropped.jpg'),
-    after: imageUrl('pair2_after_cropped.jpg'),
-  },
-  {
     before: imageUrl('pair3_before_cropped.jpg'),
     after: imageUrl('pair3_after_cropped.jpg'),
   },
