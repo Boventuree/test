@@ -1,39 +1,20 @@
 import { useRef, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { Page } from '@/components/Page';
 import { CallButton } from '@/components/CallButton';
+import { resultCategories, type ResultPair } from '@/data/results';
 
 const imageUrl = (filename: string) =>
   `${import.meta.env.BASE_URL}results-images/${filename}?v=20261215-3`;
 
-const cases = [
-  {
-    before: imageUrl('pair1_before_cropped.jpg'),
-    after: imageUrl('pair1_after_cropped.jpg'),
-    title: 'Tooth Mimic Restoration',
-  },
-  {
-    before: imageUrl('pair3_before_cropped.jpg'),
-    after: imageUrl('pair3_after_cropped.jpg'),
-  },
-  {
-    before: imageUrl('pair5_before_cropped.jpg'),
-    after: imageUrl('pair5_after_cropped.jpg'),
-  },
-  {
-    before: imageUrl('pair6_before_cropped.jpg'),
-    after: imageUrl('pair6_after_cropped.jpg'),
-  },
-];
-
 function BeforeAfterSlider({
-  before,
-  after,
-  title,
+  pair,
+  categoryName,
   index,
 }: {
-  before: string;
-  after: string;
-  title?: string;
+  pair: ResultPair;
+  categoryName: string;
   index: number;
 }) {
   const [position, setPosition] = useState(50);
@@ -68,7 +49,7 @@ function BeforeAfterSlider({
         ref={sliderRef}
         role="slider"
         tabIndex={0}
-        aria-label={`${title ?? `Smile result ${index + 1}`} before and after comparison`}
+        aria-label={`${categoryName}, case ${index + 1}, before and after comparison`}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(position)}
@@ -88,13 +69,13 @@ function BeforeAfterSlider({
         className="relative aspect-[16/9] touch-none select-none overflow-hidden rounded-3xl border border-primary-100 bg-mint-100 shadow-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
       >
         <img
-          src={after}
+          src={imageUrl(pair.after)}
           alt="After"
           draggable={false}
           className="absolute inset-0 h-full w-full object-contain"
         />
         <img
-          src={before}
+          src={imageUrl(pair.before)}
           alt="Before"
           draggable={false}
           className="absolute inset-0 h-full w-full object-contain"
@@ -116,14 +97,13 @@ function BeforeAfterSlider({
           </span>
         </span>
       </div>
-      {title && (
-        <figcaption className="mt-3 text-center font-semibold text-primary-950">
-          {title}
-        </figcaption>
-      )}
     </figure>
   );
 }
+
+const visibleCategories = resultCategories.filter(
+  (category) => !category.hidden && category.pairs.length > 0,
+);
 
 export default function Results() {
   return (
@@ -138,10 +118,72 @@ export default function Results() {
           See how personalized dental care can help create a confident smile.
         </p>
 
-        <div className="mt-10 grid gap-8 sm:grid-cols-2">
-          {cases.map((result, index) => (
-            <div className="reveal" key={result.before}>
-              <BeforeAfterSlider {...result} index={index} />
+        <div className="mt-10 grid gap-8 md:grid-cols-2">
+          {visibleCategories.map((category) => (
+            <article
+              className="reveal rounded-3xl border border-primary-100 bg-white p-5 shadow-card sm:p-6"
+              key={category.slug}
+            >
+              <h2 className="mb-4 text-center font-display text-xl font-semibold text-primary-950 sm:text-2xl">
+                {category.name}
+              </h2>
+              <BeforeAfterSlider
+                pair={category.pairs[0]}
+                categoryName={category.name}
+                index={0}
+              />
+              {category.pairs.length > 1 && (
+                <Link
+                  className="btn-primary mx-auto mt-5 w-fit"
+                  to={`/results/${category.slug}`}
+                >
+                  View more results
+                </Link>
+              )}
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <CallButton className="btn-primary" label="Call to book" />
+        </div>
+      </section>
+    </Page>
+  );
+}
+
+export function ResultCategoryPage() {
+  const { slug } = useParams();
+  const category = resultCategories.find(
+    (item) => item.slug === slug && !item.hidden && item.pairs.length > 0,
+  );
+
+  if (!category) return <Navigate to="/results" replace />;
+
+  return (
+    <Page
+      title={`${category.name} | Results`}
+      description={`Before and after results in the ${category.name} category.`}
+      eyebrow="Results"
+      heading={category.name}
+    >
+      <section className="container-site py-14 sm:py-16">
+        <Link
+          className="mb-8 inline-flex items-center gap-2 font-semibold text-primary-700 transition-colors hover:text-primary-900"
+          to="/results"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          Back to Results
+        </Link>
+
+        <div className="grid gap-8 md:grid-cols-2">
+          {category.pairs.map((pair, index) => (
+            <div className="reveal" key={pair.before}>
+              <BeforeAfterSlider
+                pair={pair}
+                categoryName={category.name}
+                index={index}
+              />
             </div>
           ))}
         </div>
