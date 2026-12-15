@@ -42,9 +42,9 @@ export default function About() {
               aria-hidden="true"
             />
             <img
-              src={images.about}
-              alt="Inside a clean, modern treatment room"
-              className="relative aspect-[4/3] w-full rounded-4xl object-cover shadow-card ring-1 ring-primary-100 transition-transform duration-500 group-hover:scale-[1.015]"
+              src={images.lounge}
+              alt="Patient lounge at Dr. Naveen's Dental Centre"
+              className="relative aspect-[4/5] w-full rounded-4xl object-cover object-[center_60%] shadow-card ring-1 ring-primary-100 transition-transform duration-500 group-hover:scale-[1.015]"
               loading="lazy"
             />
           </div>

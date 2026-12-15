@@ -21,7 +21,9 @@ export const clinic = {
 
 // Images used across the site — swap these URLs for your own photos.
 export const images = {
-  hero: 'https://images.pexels.com/photos/4269268/pexels-photo-4269268.jpeg?auto=compress&cs=tinysrgb&w=1600',
+  hero: `${import.meta.env.BASE_URL}clinic-waiting-area.jpg`,
+  waitingArea: `${import.meta.env.BASE_URL}clinic-waiting-area.jpg`,
+  lounge: `${import.meta.env.BASE_URL}clinic-lounge.jpg`,
   about:
     'https://images.pexels.com/photos/6629415/pexels-photo-6629415.jpeg?auto=compress&cs=tinysrgb&w=1200',
   comfort:
@@ -252,29 +254,19 @@ export const faqs = [
 // Gallery — replace these stock photos with your own clinic photos.
 export const gallery = [
   {
-    src: 'https://images.pexels.com/photos/4269268/pexels-photo-4269268.jpeg?auto=compress&cs=tinysrgb&w=1600',
-    alt: 'Treatment room with dental chair and equipment',
-    label: 'Image placeholder — treatment room',
+    src: images.waitingArea,
+    alt: "Waiting area at Dr. Naveen's Dental Centre",
+    label: 'Waiting area',
   },
   {
-    src: `${import.meta.env.BASE_URL}operatory.png`,
-    alt: 'Modern dental operatory with dental chairs and equipment',
-    label: 'Operatory',
-  },
-  {
-    src: 'https://images.pexels.com/photos/6809638/pexels-photo-6809638.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    alt: 'Modern dental equipment close-up',
-    label: 'Image placeholder — equipment',
+    src: images.lounge,
+    alt: "Patient lounge at Dr. Naveen's Dental Centre",
+    label: 'Patient lounge',
   },
   {
     src: 'https://images.pexels.com/photos/8224633/pexels-photo-8224633.jpeg?auto=compress&cs=tinysrgb&w=1200',
     alt: "Child receiving a friendly dental check-up",
     label: 'Image placeholder — children’s dentistry',
-  },
-  {
-    src: 'https://images.pexels.com/photos/7788502/pexels-photo-7788502.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    alt: 'Dental clinic reception area',
-    label: 'Image placeholder — reception',
   },
   {
     src: 'https://images.pexels.com/photos/6627353/pexels-photo-6627353.jpeg?auto=compress&cs=tinysrgb&w=1200',

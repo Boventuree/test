@@ -76,8 +76,8 @@ function Hero() {
           />
           <img
             src={images.hero}
-            alt="Bright, modern treatment room at Dr. Naveen's Dental Centre"
-            className="relative aspect-[4/3] w-full rounded-4xl object-cover shadow-lift ring-1 ring-primary-100 transition-transform duration-500 group-hover:scale-[1.015]"
+            alt="Waiting area at Dr. Naveen's Dental Centre"
+            className="relative aspect-[4/3] w-full rounded-4xl object-cover object-center shadow-lift ring-1 ring-primary-100 transition-transform duration-500 group-hover:scale-[1.015]"
             loading="eager"
           />
           <div className="absolute -bottom-5 left-5 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-lift">
