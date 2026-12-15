@@ -21,7 +21,7 @@ export const clinic = {
 
 // Images used across the site — swap these URLs for your own photos.
 export const images = {
-  hero: `${import.meta.env.BASE_URL}clinic-waiting-area.jpg`,
+  hero: `${import.meta.env.BASE_URL}clinic-treatment-room.jpg`,
   waitingArea: `${import.meta.env.BASE_URL}clinic-waiting-area.jpg`,
   lounge: `${import.meta.env.BASE_URL}clinic-lounge.jpg`,
   about:

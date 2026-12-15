@@ -76,7 +76,7 @@ function Hero() {
           />
           <img
             src={images.hero}
-            alt="Waiting area at Dr. Naveen's Dental Centre"
+            alt="Dental treatment room at Dr. Naveen's Dental Centre"
             className="relative aspect-[4/3] w-full rounded-4xl object-cover object-center shadow-lift ring-1 ring-primary-100 transition-transform duration-500 group-hover:scale-[1.015]"
             loading="eager"
           />
