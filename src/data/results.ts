@@ -19,13 +19,6 @@ export const resultCategories: ResultCategory[] = [
         before: 'pair1_before_cropped.jpg',
         after: 'pair1_after_cropped.jpg',
       },
-    ],
-  },
-  {
-    name: 'Unassigned Results',
-    slug: 'unassigned',
-    hidden: true,
-    pairs: [
       {
         before: 'pair3_before_cropped.jpg',
         after: 'pair3_after_cropped.jpg',
