@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Page } from '@/components/Page';
@@ -18,55 +18,11 @@ function BeforeAfterSlider({
   index: number;
 }) {
   const [position, setPosition] = useState(50);
-  const sliderRef = useRef<HTMLDivElement>(null);
-
-  const updatePosition = (clientX: number) => {
-    const bounds = sliderRef.current?.getBoundingClientRect();
-    if (!bounds) return;
-    setPosition(Math.min(100, Math.max(0, ((clientX - bounds.left) / bounds.width) * 100)));
-  };
-
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    const step = event.shiftKey ? 10 : 2;
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
-      event.preventDefault();
-      setPosition((value) => Math.max(0, value - step));
-    } else if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      setPosition((value) => Math.min(100, value + step));
-    } else if (event.key === 'Home') {
-      event.preventDefault();
-      setPosition(0);
-    } else if (event.key === 'End') {
-      event.preventDefault();
-      setPosition(100);
-    }
-  };
 
   return (
     <figure>
       <div
-        ref={sliderRef}
-        role="slider"
-        tabIndex={0}
-        aria-label={`${categoryName}, case ${index + 1}, before and after comparison`}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(position)}
-        aria-valuetext={`Before visible ${Math.round(position)} percent`}
-        onKeyDown={handleKeyDown}
-        onPointerDown={(event) => {
-          event.currentTarget.setPointerCapture(event.pointerId);
-          updatePosition(event.clientX);
-        }}
-        onPointerMove={(event) => {
-          if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-            updatePosition(event.clientX);
-          }
-        }}
-        onPointerUp={(event) => event.currentTarget.releasePointerCapture(event.pointerId)}
-        onPointerCancel={(event) => event.currentTarget.releasePointerCapture(event.pointerId)}
-        className="relative aspect-[16/9] touch-none select-none overflow-hidden rounded-3xl border border-primary-100 bg-mint-100 shadow-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+        className="relative aspect-[16/9] select-none overflow-hidden rounded-3xl border border-primary-100 bg-mint-100 shadow-card focus-within:ring-2 focus-within:ring-primary-500 focus-within:ring-offset-2"
       >
         <img
           src={imageUrl(pair.after)}
@@ -96,6 +52,17 @@ function BeforeAfterSlider({
             <span className="h-5 w-1 rounded-full bg-primary-500" />
           </span>
         </span>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          step={1}
+          value={position}
+          onChange={(event) => setPosition(event.currentTarget.valueAsNumber)}
+          aria-label={`${categoryName}, case ${index + 1}, before and after comparison`}
+          aria-valuetext={`Before visible ${Math.round(position)} percent`}
+          className="absolute inset-0 z-10 m-0 h-full w-full cursor-ew-resize appearance-none opacity-0 focus-visible:outline-none"
+        />
       </div>
     </figure>
   );
