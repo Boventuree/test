@@ -24,6 +24,7 @@ export const images = {
   hero: `${import.meta.env.BASE_URL}clinic-treatment-room.jpg`,
   waitingArea: `${import.meta.env.BASE_URL}clinic-waiting-area.jpg`,
   lounge: `${import.meta.env.BASE_URL}clinic-lounge.jpg`,
+  reception: `${import.meta.env.BASE_URL}clinic-reception.jpg`,
   about:
     'https://images.pexels.com/photos/6629415/pexels-photo-6629415.jpeg?auto=compress&cs=tinysrgb&w=1200',
   comfort:
@@ -262,6 +263,11 @@ export const gallery = [
     src: images.lounge,
     alt: "Patient lounge at Dr. Naveen's Dental Centre",
     label: 'Patient lounge',
+  },
+  {
+    src: images.reception,
+    alt: "Reception area at Dr. Naveen's Dental Centre",
+    label: 'Reception',
   },
   {
     src: 'https://images.pexels.com/photos/8224633/pexels-photo-8224633.jpeg?auto=compress&cs=tinysrgb&w=1200',
