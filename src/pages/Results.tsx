@@ -3,7 +3,7 @@ import { Page } from '@/components/Page';
 import { CallButton } from '@/components/CallButton';
 
 const imageUrl = (filename: string) =>
-  `${import.meta.env.BASE_URL}results-images/${filename}?v=20261215-2`;
+  `${import.meta.env.BASE_URL}results-images/${filename}?v=20261215-3`;
 
 const cases = [
   {
@@ -18,10 +18,6 @@ const cases = [
   {
     before: imageUrl('pair3_before_cropped.jpg'),
     after: imageUrl('pair3_after_cropped.jpg'),
-  },
-  {
-    before: imageUrl('pair4_before_cropped.jpg'),
-    after: imageUrl('pair4_after_cropped.jpg'),
   },
   {
     before: imageUrl('pair5_before_cropped.jpg'),
