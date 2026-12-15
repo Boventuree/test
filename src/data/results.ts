@@ -33,4 +33,14 @@ export const resultCategories: ResultCategory[] = [
       },
     ],
   },
+  {
+    name: 'Removable Replacement',
+    slug: 'removable-replacement',
+    pairs: [
+      {
+        before: 'pair7_before_cropped.jpg',
+        after: 'pair7_after_cropped.jpg',
+      },
+    ],
+  },
 ];
