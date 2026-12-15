@@ -2,24 +2,34 @@ import { useRef, useState } from 'react';
 import { Page } from '@/components/Page';
 import { CallButton } from '@/components/CallButton';
 
+const imageUrl = (filename: string) =>
+  `${import.meta.env.BASE_URL}results-images/${filename}?v=20261215-2`;
+
 const cases = [
   {
-    before: `${import.meta.env.BASE_URL}results-images/pair1_before_cropped.jpg`,
-    after: `${import.meta.env.BASE_URL}results-images/pair1_after_cropped.jpg`,
+    before: imageUrl('pair1_before_cropped.jpg'),
+    after: imageUrl('pair1_after_cropped.jpg'),
     title: 'Tooth Mimic Restoration',
   },
   {
-    before: `${import.meta.env.BASE_URL}results-images/pair2_before_cropped.jpg`,
-    after: `${import.meta.env.BASE_URL}results-images/pair2_after_cropped.jpg`,
+    before: imageUrl('pair2_before_cropped.jpg'),
+    after: imageUrl('pair2_after_cropped.jpg'),
   },
   {
-    before: `${import.meta.env.BASE_URL}results-images/pair3_before_cropped.jpg`,
-    after: `${import.meta.env.BASE_URL}results-images/pair3_after_cropped.jpg`,
+    before: imageUrl('pair3_before_cropped.jpg'),
+    after: imageUrl('pair3_after_cropped.jpg'),
   },
   {
-    before: `${import.meta.env.BASE_URL}results-images/pair4_before_cropped.jpg`,
-    after: `${import.meta.env.BASE_URL}results-images/pair4_after_cropped.jpg`,
-    aspectClass: 'aspect-[900/438]',
+    before: imageUrl('pair4_before_cropped.jpg'),
+    after: imageUrl('pair4_after_cropped.jpg'),
+  },
+  {
+    before: imageUrl('pair5_before_cropped.jpg'),
+    after: imageUrl('pair5_after_cropped.jpg'),
+  },
+  {
+    before: imageUrl('pair6_before_cropped.jpg'),
+    after: imageUrl('pair6_after_cropped.jpg'),
   },
 ];
 
@@ -28,13 +38,11 @@ function BeforeAfterSlider({
   after,
   title,
   index,
-  aspectClass,
 }: {
   before: string;
   after: string;
   title?: string;
   index: number;
-  aspectClass?: string;
 }) {
   const [position, setPosition] = useState(50);
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -85,19 +93,19 @@ function BeforeAfterSlider({
         }}
         onPointerUp={(event) => event.currentTarget.releasePointerCapture(event.pointerId)}
         onPointerCancel={(event) => event.currentTarget.releasePointerCapture(event.pointerId)}
-        className={`relative ${aspectClass ?? 'aspect-[4/3]'} touch-none select-none overflow-hidden rounded-3xl border border-primary-100 bg-mint-100 shadow-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2`}
+        className="relative aspect-[16/9] touch-none select-none overflow-hidden rounded-3xl border border-primary-100 bg-mint-100 shadow-card focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
       >
         <img
           src={after}
           alt="After"
           draggable={false}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-contain"
         />
         <img
           src={before}
           alt="Before"
           draggable={false}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-contain"
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         />
         <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-primary-950/75 px-3 py-1 text-xs font-semibold text-white">
