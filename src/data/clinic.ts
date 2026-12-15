@@ -252,7 +252,7 @@ export const faqs = [
   },
 ];
 
-// Gallery — replace these stock photos with your own clinic photos.
+// Gallery — clinic photos displayed in this order.
 export const gallery = [
   {
     src: images.waitingArea,
@@ -268,15 +268,5 @@ export const gallery = [
     src: images.reception,
     alt: "Reception area at Dr. Naveen's Dental Centre",
     label: 'Reception',
-  },
-  {
-    src: 'https://images.pexels.com/photos/8224633/pexels-photo-8224633.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    alt: "Child receiving a friendly dental check-up",
-    label: 'Image placeholder — children’s dentistry',
-  },
-  {
-    src: 'https://images.pexels.com/photos/6627353/pexels-photo-6627353.jpeg?auto=compress&cs=tinysrgb&w=1200',
-    alt: 'Dentist examining a patient under dental light',
-    label: 'Image placeholder — consultation',
   },
 ];
