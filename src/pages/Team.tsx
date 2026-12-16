@@ -39,12 +39,14 @@ export default function Team() {
               {lead.name}
             </h2>
             <dl className="mt-5 space-y-3 text-sm">
-              <div className="flex gap-3">
-                <dt className="w-28 shrink-0 font-semibold text-primary-500">
-                  Qualification
-                </dt>
-                <dd className="text-primary-700">{lead.qualification}</dd>
-              </div>
+              {lead.qualification && (
+                <div className="flex gap-3">
+                  <dt className="w-28 shrink-0 font-semibold text-primary-500">
+                    Qualification
+                  </dt>
+                  <dd className="text-primary-700">{lead.qualification}</dd>
+                </div>
+              )}
               <div className="flex gap-3">
                 <dt className="w-28 shrink-0 font-semibold text-primary-500">
                   Speciality
@@ -92,10 +94,12 @@ export default function Team() {
                   {member.role}
                 </p>
                 <dl className="mt-3 space-y-1 text-sm text-primary-600">
-                  <div>
-                    <dt className="sr-only">Qualification</dt>
-                    <dd>{member.qualification}</dd>
-                  </div>
+                  {member.qualification && (
+                    <div>
+                      <dt className="sr-only">Qualification</dt>
+                      <dd>{member.qualification}</dd>
+                    </div>
+                  )}
                   {member.speciality && (
                     <div>
                       <dt className="sr-only">Speciality</dt>

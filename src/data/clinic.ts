@@ -158,7 +158,7 @@ export const services: {
 export type TeamMember = {
   name: string;
   role: string;
-  qualification: string;
+  qualification?: string;
   speciality?: string;
   image?: string; // undefined → silhouette placeholder
 };
@@ -177,6 +177,17 @@ export const team: TeamMember[] = [
   { name: 'Dr. Daveena M', role: 'Dentist', qualification: 'BDS', image: `${import.meta.env.BASE_URL}dr-daveena-m.png` },
   { name: 'Dr. Aiswarya Santhosh', role: 'Dentist', qualification: 'BDS', image: `${import.meta.env.BASE_URL}dr-aiswarya-santhosh.png` },
   { name: 'Dr. Abhirami P P', role: 'Dentist', qualification: 'BDS', image: `${import.meta.env.BASE_URL}dr-abhirami.png` },
+  { name: 'Dr. Prabath', role: 'Specialist', speciality: 'Oral Medicine and Radiologist' },
+  { name: 'Dr. Rakshit Shetty', role: 'Specialist', speciality: 'Endodontist' },
+  { name: 'Dr. RijinRaj', role: 'Specialist', speciality: 'Endodontist' },
+  { name: 'Dr. Ashish', role: 'Specialist', speciality: 'Endodontist' },
+  { name: 'Dr. Smitha T P', role: 'Specialist', speciality: 'Orthodontist' },
+  { name: 'Dr. Drishya', role: 'Specialist', speciality: 'Orthodontist' },
+  { name: 'Dr. Anjali', role: 'Specialist', speciality: 'Pedodontist' },
+  { name: 'Dr. Athira', role: 'Specialist', speciality: 'Pedodontist' },
+  { name: 'Dr. Sunith', role: 'Specialist', speciality: 'Periodontist' },
+  { name: 'Dr. Sreereshmi', role: 'Specialist', speciality: 'Periodontist' },
+  { name: 'Dr. Shanavas', role: 'Specialist', speciality: 'Oral and maxillofacial surgeon' },
 ];
 
 export const whyChooseUs = [
