@@ -184,7 +184,7 @@ export const team: TeamMember[] = [
   { name: 'Dr. Smitha T P', role: 'Specialist', speciality: 'Orthodontist' },
   { name: 'Dr. Drishya', role: 'Specialist', speciality: 'Orthodontist' },
   { name: 'Dr. Anjali', role: 'Specialist', speciality: 'Pedodontist' },
-  { name: 'Dr. Athira', role: 'Specialist', speciality: 'Pedodontist' },
+  { name: 'Dr. Athira', role: 'Specialist', speciality: 'Pedodontist', image: `${import.meta.env.BASE_URL}dr-athira.jpg` },
   { name: 'Dr. Sunith', role: 'Specialist', speciality: 'Periodontist' },
   { name: 'Dr. Sreereshmi', role: 'Specialist', speciality: 'Periodontist' },
   { name: 'Dr. Shanavas', role: 'Specialist', speciality: 'Oral and maxillofacial surgeon' },
