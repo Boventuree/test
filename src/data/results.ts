@@ -51,14 +51,6 @@ export const resultCategories: ResultCategory[] = [
         before: 'pair8_before_cropped.jpg',
         after: 'pair8_after_cropped.jpg',
       },
-      {
-        before: 'pair9_before_cropped.jpg',
-        after: 'pair9_after_cropped.jpg',
-      },
-      {
-        before: 'pair10_before_cropped.jpg',
-        after: 'pair10_after_cropped.jpg',
-      },
     ],
   },
 ];

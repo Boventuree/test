@@ -6,7 +6,7 @@ import { CallButton } from '@/components/CallButton';
 import { resultCategories, type ResultPair } from '@/data/results';
 
 const imageUrl = (filename: string) =>
-  `${import.meta.env.BASE_URL}results-images/${filename}?v=20261216-1`;
+  `${import.meta.env.BASE_URL}results-images/${filename}?v=20261217-1`;
 
 function BeforeAfterSlider({
   pair,
